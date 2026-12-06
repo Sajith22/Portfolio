@@ -1,0 +1,57 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Set theme before paint to avoid a flash -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  })();
+</script>
+
+<!-- SEO: title, description, canonical URL, Open Graph, Twitter card and JSON-LD -->
+{% seo %}
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="{{ '/assets/profile.jpg' | relative_url }}" />
+{% feed_meta %}
+<!-- A plain-text summary of this site for AI assistants (llms.txt) -->
+<link rel="alternate" type="text/markdown" title="llms.txt" href="{{ '/llms.txt' | relative_url }}" />
+
+{% if page.person_schema %}
+<!-- GEO: structured facts about me, so search engines and AI assistants can describe me accurately -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "{{ '/' | absolute_url }}",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "{{ '/' | absolute_url }}#person",
+    "name": "{{ site.author.name }}",
+    "url": "{{ '/' | absolute_url }}",
+    "image": "{{ site.image | absolute_url }}",
+    "email": "mailto:{{ site.author.email }}",
+    "jobTitle": "Backend-focused Software Engineer",
+    "description": "Backend-focused software engineer and 4th-year BSc (Hons) Information Technology undergraduate (Software Engineering specialization) at SLIIT, Sri Lanka. Builds complete systems with NestJS, TypeScript, Flutter, React and Google Cloud.",
+    "address": { "@type": "PostalAddress", "addressCountry": "LK" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Sri Lanka Institute of Information Technology (SLIIT)", "url": "https://www.sliit.lk" },
+      { "@type": "EducationalOrganization", "name": "ESOFT Metro Campus" }
+    ],
+    "knowsAbout": ["NestJS", "Node.js", "TypeScript", "REST API design", "PostgreSQL", "MySQL", "TypeORM", "MongoDB", "Firebase", "Flutter", "React", "Angular", "Next.js", "Docker", "GitHub Actions", "Terraform", "Google Cloud Platform", "CI/CD", "LLM application development"],
+    "sameAs": [{% for link in site.social.links %}"{{ link }}"{% unless forloop.last %}, {% endunless %}{% endfor %}]{% if site.cv %},
+    "subjectOf": { "@type": "DigitalDocument", "name": "CV of {{ site.author.name }}", "encodingFormat": "application/pdf", "url": "{{ site.cv | absolute_url }}" }{% endif %}
+  }
+}
+</script>
+{% endif %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}" />
