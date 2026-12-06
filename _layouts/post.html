@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<main id="top">
+  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="wrap">
+      <header class="post-header">
+        <div class="kicker">
+          <a href="{{ '/blog/' | relative_url }}">← Blog</a>
+          <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%d %B %Y' }}</time>
+          <span>{{ content | number_of_words | divided_by: 200 | at_least: 1 }} min read</span>
+          {% for tag in page.tags %}<span class="pill">{{ tag }}</span>{% endfor %}
+        </div>
+        <h1 itemprop="headline">{{ page.title }}</h1>
+        {% if page.description %}<p class="summary" itemprop="description">{{ page.description }}</p>{% endif %}
+      </header>
+      <div class="prose" itemprop="articleBody">
+        {{ content }}
+      </div>
+      <footer class="post-footer">
+        <span class="muted">Written by <span itemprop="author">{{ site.author.name }}</span>.</span>
+        <span class="links">
+          <a href="{{ '/blog/' | relative_url }}" class="btn btn-line btn-sm"><i class="fa-solid fa-arrow-left"></i> All posts</a>
+          <a href="{{ '/' | relative_url }}#contact" class="btn btn-solid btn-sm">Get in touch</a>
+        </span>
+      </footer>
+    </div>
+  </article>
+</main>

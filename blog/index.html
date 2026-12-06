@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+description: Notes by Sajith Wickramasinghe on backend engineering with NestJS and TypeScript, Flutter, cloud deployment and building LLM features into real products.
+---
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="sec-label"><b>05</b> / Blog</div>
+      <h1>Notes from <span class="accent">what I'm building.</span></h1>
+      <p>Write-ups on backend engineering, the projects in my portfolio, and what I learn along the way. <a class="accent" href="{{ '/blog/feed.xml' | relative_url }}"><i class="fa-solid fa-rss"></i> RSS</a></p>
+    </div>
+  </section>
+  <section class="block" style="padding-top:0;border-bottom:none">
+    <div class="wrap">
+      <ul class="posts">
+        {% for post in site.posts %}{% include post-row.html post=post %}{% endfor %}
+        {% if site.posts.size == 0 %}<li class="empty">The first posts are on their way.</li>{% endif %}
+      </ul>
+    </div>
+  </section>
+</main>

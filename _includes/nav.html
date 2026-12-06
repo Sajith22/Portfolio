@@ -1,0 +1,36 @@
+{% assign home = '/' | relative_url %}
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="{{ home }}#top" class="brand">sajith<b>.</b>wickramasinghe</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="{{ home }}#about"><span>01</span>About</a>
+        <a href="{{ home }}#skills"><span>02</span>Skills</a>
+        <a href="{{ home }}#projects"><span>03</span>Work</a>
+        <a href="{{ home }}#experience"><span>04</span>Experience</a>
+        <a href="{{ '/blog/' | relative_url }}"><span>05</span>Blog</a>
+        <a href="{{ home }}#contact"><span>06</span>Contact</a>
+      </nav>
+      <div class="nav-actions">
+        {% if site.cv %}<a href="{{ site.cv | relative_url }}" class="icon-btn cv-btn" download aria-label="Download my CV as a PDF">
+          <i class="fa-solid fa-file-arrow-down"></i><span>CV</span>
+        </a>{% endif %}
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch colour theme">
+          <i id="theme-icon" class="fa-solid fa-moon"></i><span id="theme-label">Dark</span>
+        </button>
+        <button id="menu-toggle" class="icon-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+      <a href="{{ home }}#about"><span>01</span>About</a>
+      <a href="{{ home }}#skills"><span>02</span>Skills</a>
+      <a href="{{ home }}#projects"><span>03</span>Work</a>
+      <a href="{{ home }}#experience"><span>04</span>Experience</a>
+      <a href="{{ '/blog/' | relative_url }}"><span>05</span>Blog</a>
+      <a href="{{ home }}#contact"><span>06</span>Contact</a>
+      {% if site.cv %}<a href="{{ site.cv | relative_url }}" download><span>↓</span>Download CV (PDF)</a>{% endif %}
+    </nav>
+  </div>
+</header>

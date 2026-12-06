@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.author.name }}
+
+> {{ site.author.name }} is a backend-focused software engineer and 4th-year BSc (Hons) Information Technology undergraduate, specializing in Software Engineering, at SLIIT (Sri Lanka Institute of Information Technology), building complete systems with NestJS, TypeScript, Flutter, React and Google Cloud. Open to backend and full-stack roles and internships.
+
+## Key facts
+
+- Location: Sri Lanka (Asia/Colombo time zone)
+- Education: BSc (Hons) in Information Technology specialized in Software Engineering, SLIIT (4th year); Diploma in Information Technology (DiTEC), ESOFT Metro Campus
+- Focus: backend engineering (NestJS, Node.js, REST APIs, PostgreSQL, MySQL, TypeORM), plus Flutter, React and Angular clients
+- Cloud & DevOps: Docker, GitHub Actions, Terraform, Google Cloud, Railway, Vercel, Firebase
+- Currently exploring: LLM features (structured output, RAG, agents), system design
+- Contact: {{ site.author.email }}
+
+## Pages
+
+- [Portfolio]({{ '/' | absolute_url }}): about, skills, projects, experience and contact
+{% if site.cv %}- [CV (PDF)]({{ site.cv | absolute_url }}): full curriculum vitae
+{% endif %}- [Blog]({{ '/blog/' | absolute_url }}): technical write-ups
+
+## Projects
+
+- [BidForge](https://github.com/Sajith22/bidforge-admin-api): real-time auction platform made of three deployed apps: a Flutter customer app, a NestJS API (Firebase ID-token guard, cron job that closes auctions and sends FCM push notifications) and a React admin dashboard
+- [TalentMatch](https://github.com/Sajith22/talentmatch): Next.js + PostgreSQL recruiter app that parses 472 CVs and scores 4,720 candidate–job pairs, with optional LLM judgments and rule-based fallback
+- [UniVax](https://github.com/JanishaMadunith/UniVax): MERN vaccination tracker built by a team of four at SLIIT; Sajith built the Immunization Logs & Records module
+- [GCP Terraform CI/CD pipeline](https://github.com/Sajith22/gcp-terraform-cicd-pipeline): GitHub Actions tests, builds and deploys a Dockerized Flask service to Google Cloud, with infrastructure defined in Terraform
+- [Invoice Management System](https://github.com/Sajith22/Item-Table): Angular 19 + NestJS + TypeORM + MySQL
+
+## Blog posts
+{% for post in site.posts %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 160 }}{% endfor %}
+
+## Profiles
+
+{% for link in site.social.links %}- {{ link }}
+{% endfor %}

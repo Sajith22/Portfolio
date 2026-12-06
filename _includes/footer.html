@@ -1,0 +1,12 @@
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
+      <span>
+        <a href="{{ '/blog/feed.xml' | relative_url }}" class="accent">RSS</a> ·
+        {% if site.cv %}<a href="{{ site.cv | relative_url }}" download class="accent">CV</a> ·{% endif %}
+        Hand-built with HTML &amp; CSS · <a href="https://github.com/Sajith22/Portfolio" target="_blank" rel="noopener" class="accent">source</a>
+      </span>
+    </div>
+  </div>
+</footer>

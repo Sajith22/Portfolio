@@ -1,0 +1,67 @@
+# ───────────── Site ─────────────
+# GitHub Pages builds this site with Jekyll automatically on every push.
+title: Sajith Wickramasinghe
+tagline: Backend Software Engineer (NestJS, TypeScript, Cloud)
+description: >-
+  Sajith Wickramasinghe: backend-focused software engineer (NestJS, TypeScript, cloud).
+  4th-year Software Engineering undergraduate at SLIIT, Sri Lanka.
+url: https://sajith22.github.io
+baseurl: /Portfolio
+lang: en
+timezone: Asia/Colombo
+
+# ───────────── You ─────────────
+author:
+  name: Sajith Wickramasinghe
+  email: sajithlk22@gmail.com
+  twitter: SajithTharaka7
+
+# Your CV. Put the PDF at this path and uncomment the line; the "Download CV" buttons
+# only appear while cv is set.
+# cv: /assets/cv/Sajith-Wickramasinghe-CV.pdf
+
+# Used by jekyll-seo-tag for social cards and Google's knowledge panel
+image: /assets/profile.jpg
+logo: /assets/profile.jpg
+twitter:
+  username: SajithTharaka7
+  card: summary
+social:
+  name: Sajith Wickramasinghe
+  links:
+    - https://github.com/Sajith22
+    - https://www.linkedin.com/in/sajithwickramasinghe
+    - https://x.com/SajithTharaka7
+
+# Paste the code from Google Search Console here (Settings → Ownership verification → HTML tag)
+# webmaster_verifications:
+#   google: "paste-the-code-here"
+
+# ───────────── Blog ─────────────
+permalink: /blog/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/profile.jpg }   # link-preview image; a post can set its own
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+feed:
+  path: blog/feed.xml
+
+# All three plugins are allowed on GitHub Pages without extra setup
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - preview.ps1
+  - Gemfile.lock
+  - assets/screenshots
+  - vendor
