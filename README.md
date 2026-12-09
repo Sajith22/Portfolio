@@ -15,9 +15,11 @@ Personal portfolio of **Sajith Wickramasinghe**, a backend-focused software engi
 - **Selected work:**
   - **BidForge**, a real-time auction platform (Flutter app, NestJS API, React admin dashboard), with an architecture diagram
   - TalentMatch
+  - MyFinance, an Android budget tracker
   - UniVax
   - a GCP Terraform CI/CD pipeline
   - the Angular + NestJS apps
+  - **Recently updated on GitHub:** fills itself with repos you've pushed to lately
 - **Experience & education:** independent projects, team work at SLIIT, community involvement
 - **Blog:** Markdown posts, listed on the home page and at `/blog/`, with an RSS feed
 - **CV download:** in the nav, the hero, the contact list and the footer
@@ -59,6 +61,10 @@ On a first visit the page follows the visitor's system theme. After they use the
 Portfolio/
 ├── _config.yml          # site name, URLs, social links, CV path
 ├── index.html           # home page content
+├── _data/projects.yml   # project cards, earlier projects, repos to hide
+├── .github/
+│   ├── workflows/pages.yml       # builds and publishes the site, on push and daily
+│   └── scripts/fetch-github.mjs  # saves live repo data to _data/github.json
 ├── blog/index.html      # list of all posts
 ├── _posts/              # published posts (Markdown)
 ├── _drafts/             # unpublished posts
@@ -93,6 +99,19 @@ Portfolio/
 
 Keep unfinished posts in `_drafts/` (no date in the file name); they are not published. `_drafts/how-bidforge-closes-auctions.md` is a starter you can finish.
 
+## Projects and live GitHub data
+
+All project cards are in `_data/projects.yml`. Add, remove or reorder entries there.
+
+Each build first fetches your public repos from GitHub (`.github/scripts/fetch-github.mjs`). The workflow runs every day at 06:00 Sri Lanka time as well as on every push, so the page stays current without edits:
+
+- **"updated 7 Dec 2026"** appears on a card when its repo was pushed to in the last 7 days, and **★ stars** when it has any.
+- **Live button:** a project with no live link gets one from its repo's **Website** field on GitHub (repo page → ⚙ next to *About*).
+- **Recently updated on GitHub:** lists repos pushed to in the last 30 days (`recent_days`) that aren't already on the page. Add a repo name to `hidden_repos` to keep it off. The list hides itself when it's empty.
+- `llms.txt` and the home page's structured data include the same dates and languages.
+
+To refresh right away: **Actions → Build and deploy to GitHub Pages → Run workflow**. If GitHub can't be reached, the site still builds, without the live data.
+
 ## CV
 
 Save your CV as `assets/cv/Sajith-Wickramasinghe-CV.pdf`. To use a different file name, change `cv:` in `_config.yml`.
@@ -105,9 +124,10 @@ Save your CV as `assets/cv/Sajith-Wickramasinghe-CV.pdf`. To use a different fil
 
 ## Run locally
 
-Publishing needs nothing installed. To preview with Docker:
+Publishing needs nothing installed. To preview, start Docker Desktop and run `./preview.ps1`. It fetches the GitHub data (if Node is installed), then serves the site. Or by hand:
 
 ```sh
+node .github/scripts/fetch-github.mjs   # optional: live GitHub data
 docker run --rm -p 4000:4000 -v "$PWD:/site" -w /site ruby:3.3   bash -c "gem install github-pages webrick --no-document && jekyll serve --drafts --host 0.0.0.0"
 ```
 
@@ -117,12 +137,11 @@ Then open http://localhost:4000/Portfolio/.
 
 - **Photo:** replace `assets/profile.jpg` and keep the same name. A portrait (4:5) image fits the frame best.
 - **Colours:** edit the CSS variables in the `[data-theme="light"]` and `[data-theme="dark"]` blocks at the top of `assets/css/site.css`.
-- **Content:** each home-page section in `index.html` is marked with a comment such as `<!-- ═════════ PROJECTS ═════════ -->`.
+- **Content:** each home-page section in `index.html` is marked with a comment such as `<!-- ═════════ PROJECTS ═════════ -->`. Projects are in `_data/projects.yml`.
 
 ## Deploy
 
-1. Go to **Settings → Pages**.
-2. Choose **Deploy from a branch**, then select `main` and `/ (root)`.
+One-time: go to **Settings → Pages** and set **Source** to **GitHub Actions**. After that, `.github/workflows/pages.yml` builds and publishes the site on every push to `main` and once a day.
 
 ## Contact
 

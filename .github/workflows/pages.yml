@@ -1,0 +1,52 @@
+# Builds the Jekyll site and publishes it to GitHub Pages.
+# Before building, it saves live data about your GitHub repos (last updated date, stars,
+# websites, recent repos) to _data/github.json, so the home page stays current.
+#
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 0 * * *"   # every day at 00:30 UTC (06:00 in Sri Lanka), to pick up GitHub activity
+  workflow_dispatch:       # "Run workflow" button in the Actions tab, to refresh right away
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch live data from GitHub
+        run: node .github/scripts/fetch-github.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/configure-pages@v5
+      # The same Jekyll build that "Deploy from a branch" uses, with the same plugins
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+{%- comment -%}
+  "updated 7 Dec 2026 · ★ 4", from _data/github.json (fetched from GitHub when the site builds).
+  Pass links= (a project's links; the most recently pushed repo among them is used) or repo= (one repo).
+  The date shows only if that repo was pushed to in the last 7 days, unless always=true.
+  Renders nothing when there is no GitHub data.
+{%- endcomment -%}
+{%- assign best = include.repo -%}
+{%- unless best -%}
+  {%- for l in include.links -%}
+    {%- if l.href contains "https://github.com/" -%}
+      {%- assign parts = l.href | remove: "https://github.com/" | split: "/" -%}
+      {%- assign key = parts[0] | append: "/" | append: parts[1] | downcase -%}
+      {%- assign r = site.data.github.repos[key] -%}
+      {%- if r -%}
+        {%- if best == nil or r.pushed_at > best.pushed_at -%}{%- assign best = r -%}{%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+{%- if best -%}
+  {%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+  {%- assign pushed_s = best.pushed_at | date: "%s" | plus: 0 -%}
+  {%- assign age_days = now_s | minus: pushed_s | divided_by: 86400 -%}
+  {%- capture meta -%}
+    {%- if include.always or age_days < 7 -%}updated <time datetime="{{ best.pushed_at }}">{{ best.pushed_at | date: "%-d %b %Y" }}</time>{%- endif -%}
+    {%- if best.stars > 0 -%}{%- if include.always or age_days < 7 %} · {% endif -%}★ {{ best.stars }}{%- endif -%}
+  {%- endcapture -%}
+  {%- if meta != "" -%}<span class="repo-meta">{{ meta }}</span>{%- endif -%}
+{%- endif -%}

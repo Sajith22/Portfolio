@@ -22,12 +22,38 @@ permalink: /llms.txt
 {% endif %}- [Blog]({{ '/blog/' | absolute_url }}): technical write-ups
 
 ## Projects
+{%- comment -%} Project list comes from _data/projects.yml; dates and languages from _data/github.json {%- endcomment %}
+{%- assign gh = site.data.github.repos %}
 
 - [BidForge](https://github.com/Sajith22/bidforge-admin-api): real-time auction platform made of three deployed apps: a Flutter customer app, a NestJS API (Firebase ID-token guard, cron job that closes auctions and sends FCM push notifications) and a React admin dashboard
-- [TalentMatch](https://github.com/Sajith22/talentmatch): Next.js + PostgreSQL recruiter app that parses 472 CVs and scores 4,720 candidate–job pairs, with optional LLM judgments and rule-based fallback
-- [UniVax](https://github.com/JanishaMadunith/UniVax): MERN vaccination tracker built by a team of four at SLIIT; Sajith built the Immunization Logs & Records module
-- [GCP Terraform CI/CD pipeline](https://github.com/Sajith22/gcp-terraform-cicd-pipeline): GitHub Actions tests, builds and deploys a Dockerized Flask service to Google Cloud, with infrastructure defined in Terraform
-- [Invoice Management System](https://github.com/Sajith22/Item-Table): Angular 19 + NestJS + TypeORM + MySQL
+{%- for p in site.data.projects.projects %}
+{%- assign code = p.links | where_exp: "l", "l.live != true" | where_exp: "l", "l.href contains 'https://github.com/'" | first -%}
+{%- assign parts = code.href | remove: "https://github.com/" | split: "/" -%}
+{%- assign key = parts[0] | append: "/" | append: parts[1] | downcase -%}
+{%- assign r = gh[key] %}
+- [{{ p.title }}]({{ code.href }}){% if r %} ({% if r.language != "" %}{{ r.language }}, {% endif %}last updated {{ r.pushed_at | date: "%-d %b %Y" }}){% endif %}: {{ p.stack }}. {{ p.text }}
+{%- endfor %}
+{%- comment -%} Repos pushed to lately that aren't listed above (same rules as the home page) {%- endcomment -%}
+{%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+{%- assign recent_count = 0 -%}
+{%- capture recent_lines -%}
+{%- for r in site.data.github.recent -%}
+{%- assign pushed_s = r.pushed_at | date: "%s" | plus: 0 -%}
+{%- assign age_days = now_s | minus: pushed_s | divided_by: 86400 -%}
+{%- if age_days >= site.data.projects.recent_days -%}{%- break -%}{%- endif -%}
+{%- assign listed = site.data.projects | jsonify | downcase -%}
+{%- assign needle = "github.com/" | append: r.key | append: '"' -%}
+{%- if listed contains needle or site.data.projects.hidden_repos contains r.name -%}{%- continue -%}{%- endif -%}
+{%- assign recent_count = recent_count | plus: 1 -%}
+{%- if recent_count > site.data.projects.recent_count -%}{%- break -%}{%- endif %}
+- [{{ r.name }}]({{ r.url }}) ({% if r.language != "" %}{{ r.language }}, {% endif %}last updated {{ r.pushed_at | date: "%-d %b %Y" }}){% if r.description != "" %}: {{ r.description }}{% endif %}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if recent_count > 0 %}
+
+## Recently updated repositories
+{{ recent_lines }}
+{%- endif %}
 
 ## Blog posts
 {% for post in site.posts %}

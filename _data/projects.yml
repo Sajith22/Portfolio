@@ -1,0 +1,102 @@
+# ─────────────────────────────────────────────────────────────
+# The projects on the home page. Edit this file to change them.
+#
+# Links: give each a label and an href. Add `live: true` to a link to a running
+# app or a download (it shows as a solid button). Other links are code links.
+# A project with no live link gets a "Live" button automatically when its repo
+# has a Website set on GitHub (repo page → ⚙ next to "About").
+#
+# Live data (last updated date, stars, websites, recent repos) comes from GitHub
+# when the site builds: see .github/workflows/pages.yml.
+# ─────────────────────────────────────────────────────────────
+
+# Buttons on the BidForge card (the rest of that card is in index.html)
+flagship_links:
+  - { label: Customer app, href: "https://biddingapp-2b035.web.app", live: true }
+  - { label: Admin dashboard, href: "https://bidforge-admin-web.vercel.app", live: true }
+  - { label: Flutter, href: "https://github.com/Sajith22/Product_Bidding_app" }
+  - { label: API, href: "https://github.com/Sajith22/bidforge-admin-api" }
+  - { label: Admin, href: "https://github.com/Sajith22/bidforge-admin-web" }
+
+# Project cards, in the order they appear (numbered 02, 03, … after BidForge)
+projects:
+  - title: TalentMatch
+    stack: Next.js · PostgreSQL · LLM · Tests
+    text: >-
+      A recruiter review app. It parses 472 CVs, scores all 4,720 candidate–job pairs on skills,
+      experience and job title, and shows the ranked results. Overlapping jobs count only once toward
+      experience. Optional LLM judgments fall back to fixed rules when turned off, and the app records
+      which method produced each score.
+    links:
+      - { label: Code, href: "https://github.com/Sajith22/talentmatch" }
+
+  - title: "MyFinance: Android budget tracker"
+    stack: Kotlin · Android · Notifications · JSON backup
+    text: >-
+      A personal finance app for Android. Users record income and expenses, set a monthly budget in one
+      of eight currencies, and see spending by category for any period. It sends a notification at 90%
+      of the budget and again when spending goes over, and it can export and import all data as JSON.
+      Everything stays on the device.
+    links:
+      - { label: Download APK, href: "https://github.com/Sajith22/MyFinance/releases/latest", live: true }
+      - { label: Code, href: "https://github.com/Sajith22/MyFinance" }
+
+  - title: "UniVax: vaccination tracker"
+    stack: React · Express · MongoDB · JWT
+    text: >-
+      A full-stack MERN healthcare app built by a team of four for SE3040 at SLIIT. I built the
+      Immunization Logs & Records module, including its REST API, Joi validation, role-protected routes
+      and React UI.
+    links:
+      - { label: Live, href: "https://uni-vax.vercel.app", live: true }
+      - { label: Code, href: "https://github.com/JanishaMadunith/UniVax" }
+
+  - title: GCP Terraform CI/CD pipeline
+    stack: Terraform · GCP · GitHub Actions · Docker · Flask
+    text: >-
+      A full delivery pipeline. A GitHub Actions workflow runs the tests for a Flask service, builds its
+      Docker image and deploys it to Google Cloud. Terraform defines the infrastructure as code.
+    links:
+      - { label: Code, href: "https://github.com/Sajith22/gcp-terraform-cicd-pipeline" }
+
+  - title: Invoice Management System
+    stack: Angular 19 · NestJS · TypeORM · MySQL
+    text: >-
+      Users can add and remove line items, and row totals and the grand total update as they type. Each
+      invoice and its items are stored as a one-to-many relation, and the NestJS API validates input.
+    links:
+      - { label: Code, href: "https://github.com/Sajith22/Item-Table" }
+
+  - title: Task Manager, built on two backends
+    stack: Angular · NestJS · Next.js · MySQL
+    text: >-
+      One Angular and Bootstrap front end built twice: once on NestJS with TypeORM, and once on Next.js
+      API routes with mysql2. Building both was a way to compare framework structure against a lighter
+      setup.
+    links:
+      - { label: NestJS, href: "https://github.com/Sajith22/NestJS_task-manager" }
+      - { label: Next.js, href: "https://github.com/Sajith22/task_manager" }
+
+# The "Earlier projects" list
+earlier:
+  - { title: Calendar Task Planner, href: "https://github.com/Sajith22/CalenderProject", tag: PHP · JS }
+  - { title: DiTEC Final Project, href: "https://github.com/Sajith22/DiTecFinalProject1", tag: C# desktop }
+  - { title: Jewellery Shop System, href: "https://github.com/Sajith22/Jewellery-Shop-system", tag: Java OOP }
+  - { title: Android Labs, href: "https://github.com/Sajith22/MADLAB02", tag: Kotlin }
+
+# "Recently updated on GitHub" fills itself from your public repos: those pushed to in the
+# last `recent_days` days that aren't already linked above. It hides itself when there are none.
+recent_days: 30
+recent_count: 6
+
+# Repo names never shown in "Recently updated on GitHub"
+hidden_repos:
+  - Portfolio
+  - Sajith22
+  - skills-introduction-to-github
+  - AF_Lab_03
+  - Bidding-app
+  - SpringBoot
+  - Intro-to-Backend
+  - ReactNativemobileapp
+  - C--Final-Projrct_of_Esoft

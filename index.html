@@ -110,7 +110,7 @@ person_schema: true
         <article class="card feature reveal">
           <div class="feature-grid">
             <div class="feature-body">
-              <div class="kicker"><span class="pill">01 · Flagship</span><span>3 repos · deployed</span></div>
+              <div class="kicker"><span class="pill">01 · Flagship</span><span>3 repos · deployed</span>{% include repo-meta.html links=site.data.projects.flagship_links %}</div>
               <h3>BidForge: real-time auction platform</h3>
               <p>A complete auction system built from three apps. Customers browse products and bid live in a Flutter app. Admins manage products from a React dashboard. A NestJS API checks every admin request, closes auctions on the server's clock, and sends a push notification to each winner.</p>
               <ul class="ticks">
@@ -119,13 +119,7 @@ person_schema: true
                 <li>Live bid updates through Firestore listeners; Dockerized and deployed to Firebase, Vercel and Railway</li>
               </ul>
               <div class="stack">NestJS · Flutter · React + TypeScript · Tailwind · Firestore · FCM · Docker</div>
-              <div class="links">
-                <a href="https://biddingapp-2b035.web.app" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Customer app <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                <a href="https://bidforge-admin-web.vercel.app" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Admin dashboard <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                <a href="https://github.com/Sajith22/Product_Bidding_app" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Flutter</a>
-                <a href="https://github.com/Sajith22/bidforge-admin-api" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> API</a>
-                <a href="https://github.com/Sajith22/bidforge-admin-web" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Admin</a>
-              </div>
+              {% include project-links.html links=site.data.projects.flagship_links %}
             </div>
             <div class="arch" aria-label="BidForge architecture">
               <div class="arch-inner">
@@ -142,58 +136,67 @@ person_schema: true
           </div>
         </article>
 
-        <!-- Project index -->
+        <!-- Project index: edit the projects in _data/projects.yml -->
+        {%- assign pdata = site.data.projects %}
         <div class="plist">
+          {%- for p in pdata.projects %}
           <article class="prow reveal">
-            <div class="num">02</div>
-            <div><h3>TalentMatch</h3><div class="stack">Next.js · PostgreSQL · LLM · Tests</div></div>
-            <p>A recruiter review app. It parses 472 CVs, scores all 4,720 candidate–job pairs on skills, experience and job title, and shows the ranked results. Overlapping jobs count only once toward experience. Optional LLM judgments fall back to fixed rules when turned off, and the app records which method produced each score.</p>
-            <div class="links"><a href="https://github.com/Sajith22/talentmatch" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Code</a></div>
+            <div class="num">{% assign n = forloop.index | plus: 1 %}{% if n < 10 %}0{% endif %}{{ n }}</div>
+            <div><h3>{{ p.title | escape }}</h3><div class="stack">{{ p.stack | escape }}</div>{% include repo-meta.html links=p.links %}</div>
+            <p>{{ p.text | escape }}</p>
+            {% include project-links.html links=p.links %}
           </article>
-
-          <article class="prow reveal">
-            <div class="num">03</div>
-            <div><h3>UniVax: vaccination tracker</h3><div class="stack">React · Express · MongoDB · JWT</div></div>
-            <p>A full-stack MERN healthcare app built by a team of four for SE3040 at SLIIT. I built the Immunization Logs &amp; Records module, including its REST API, Joi validation, role-protected routes and React UI.</p>
-            <div class="links">
-              <a href="https://uni-vax.vercel.app" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Live <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              <a href="https://github.com/JanishaMadunith/UniVax" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Code</a>
-            </div>
-          </article>
-
-          <article class="prow reveal">
-            <div class="num">04</div>
-            <div><h3>GCP Terraform CI/CD pipeline</h3><div class="stack">Terraform · GCP · GitHub Actions · Docker · Flask</div></div>
-            <p>A full delivery pipeline. A GitHub Actions workflow runs the tests for a Flask service, builds its Docker image and deploys it to Google Cloud. Terraform defines the infrastructure as code.</p>
-            <div class="links"><a href="https://github.com/Sajith22/gcp-terraform-cicd-pipeline" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Code</a></div>
-          </article>
-
-          <article class="prow reveal">
-            <div class="num">05</div>
-            <div><h3>Invoice Management System</h3><div class="stack">Angular 19 · NestJS · TypeORM · MySQL</div></div>
-            <p>Users can add and remove line items, and row totals and the grand total update as they type. Each invoice and its items are stored as a one-to-many relation, and the NestJS API validates input.</p>
-            <div class="links"><a href="https://github.com/Sajith22/Item-Table" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Code</a></div>
-          </article>
-
-          <article class="prow reveal">
-            <div class="num">06</div>
-            <div><h3>Task Manager, built on two backends</h3><div class="stack">Angular · NestJS · Next.js · MySQL</div></div>
-            <p>One Angular and Bootstrap front end built twice: once on NestJS with TypeORM, and once on Next.js API routes with mysql2. Building both was a way to compare framework structure against a lighter setup.</p>
-            <div class="links">
-              <a href="https://github.com/Sajith22/NestJS_task-manager" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> NestJS</a>
-              <a href="https://github.com/Sajith22/task_manager" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> Next.js</a>
-            </div>
-          </article>
+          {%- endfor %}
         </div>
+
+        <!-- Recently updated on GitHub: filled from _data/github.json when the site builds -->
+        {%- comment -%} Every repo already linked on this page, as "|owner/repo|", so it isn't listed twice {%- endcomment -%}
+        {%- capture shown -%}|
+          {%- assign all_links = pdata.flagship_links -%}
+          {%- for p in pdata.projects -%}{%- assign all_links = all_links | concat: p.links -%}{%- endfor -%}
+          {%- assign all_links = all_links | concat: pdata.earlier -%}
+          {%- for l in all_links -%}
+            {%- if l.href contains "https://github.com/" -%}
+              {%- assign parts = l.href | remove: "https://github.com/" | split: "/" -%}
+              {{- parts[0] | append: "/" | append: parts[1] | downcase -}}|
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign now_s = site.time | date: "%s" | plus: 0 -%}
+        {%- assign recent_count = 0 -%}
+        {%- capture recent_items -%}
+          {%- for r in site.data.github.recent -%}
+            {%- assign marker = "|" | append: r.key | append: "|" -%}
+            {%- assign pushed_s = r.pushed_at | date: "%s" | plus: 0 -%}
+            {%- assign age_days = now_s | minus: pushed_s | divided_by: 86400 -%}
+            {%- if age_days >= pdata.recent_days -%}{%- break -%}{%- endif -%}
+            {%- if shown contains marker or pdata.hidden_repos contains r.name -%}{%- continue -%}{%- endif -%}
+            {%- assign recent_count = recent_count | plus: 1 -%}
+            {%- if recent_count > pdata.recent_count -%}{%- break -%}{%- endif -%}
+            {%- assign home = r.homepage -%}
+            {%- if home contains "github.com/" -%}{%- assign home = "" -%}{%- endif %}
+              <li>
+                <div class="top"><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a><span>{{ r.language }}</span></div>
+                {% if r.description != "" %}<p>{{ r.description | escape }}</p>{% endif %}
+                <div class="bottom">{% include repo-meta.html repo=r always=true %}{% if home and home != "" %}<a class="live" href="{{ home }}" target="_blank" rel="noopener">live ↗</a>{% endif %}</div>
+              </li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if recent_count > 0 %}
+        <div class="earlier recent reveal">
+          <div class="sec-label">Recently updated on GitHub</div>
+          <ul>{{ recent_items }}
+          </ul>
+        </div>
+        {%- endif %}
 
         <div class="earlier reveal">
           <div class="sec-label">Earlier projects</div>
           <div>
             <ul>
-              <li><a href="https://github.com/Sajith22/CalenderProject" target="_blank" rel="noopener">Calendar Task Planner</a><span>PHP · JS</span></li>
-              <li><a href="https://github.com/Sajith22/DiTecFinalProject1" target="_blank" rel="noopener">DiTEC Final Project</a><span>C# desktop</span></li>
-              <li><a href="https://github.com/Sajith22/Jewellery-Shop-system" target="_blank" rel="noopener">Jewellery Shop System</a><span>Java OOP</span></li>
-              <li><a href="https://github.com/Sajith22/MADLAB02" target="_blank" rel="noopener">Android Labs</a><span>Kotlin</span></li>
+              {%- for e in pdata.earlier %}
+              <li><a href="{{ e.href }}" target="_blank" rel="noopener">{{ e.title | escape }}</a><span>{{ e.tag | escape }}</span></li>
+              {%- endfor %}
             </ul>
             <p style="margin-top:20px"><a href="https://github.com/Sajith22?tab=repositories" target="_blank" rel="noopener" class="btn btn-line btn-sm">All repositories on GitHub <i class="fa-solid fa-arrow-right"></i></a></p>
           </div>
@@ -307,4 +310,57 @@ person_schema: true
         </div>
       </div>
     </section>
+
+    <!-- GEO: every project as schema.org SoftwareSourceCode, with live dates and languages from GitHub -->
+    {%- assign gh = site.data.github.repos -%}
+    {%- assign flagship_code = site.data.projects.flagship_links | where_exp: "l", "l.live != true" %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": {{ "Software projects by " | append: site.author.name | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem", "position": 1,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "BidForge: real-time auction platform",
+            "description": "A complete auction system built from three apps: a Flutter customer app, a NestJS API that verifies admin requests, closes auctions on the server's clock and sends FCM push notifications to winners, and a React admin dashboard.",
+            "codeRepository": [{% for l in flagship_code %}{{ l.href | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+            "url": "https://biddingapp-2b035.web.app",
+            "author": { "@id": "{{ '/' | absolute_url }}#person" }
+          }
+        }
+        {%- for p in site.data.projects.projects -%},
+        {%- assign code = p.links | where_exp: "l", "l.live != true" | where_exp: "l", "l.href contains 'https://github.com/'" | first -%}
+        {%- assign live = p.links | where: "live", true | first -%}
+        {%- assign parts = code.href | remove: "https://github.com/" | split: "/" -%}
+        {%- assign key = parts[0] | append: "/" | append: parts[1] | downcase -%}
+        {%- assign r = gh[key] %}
+        {
+          "@type": "ListItem", "position": {{ forloop.index | plus: 1 }},
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": {{ p.title | jsonify }},
+            "description": {{ p.text | jsonify }},
+            "keywords": {{ p.stack | replace: " · ", ", " | jsonify }},
+            "codeRepository": {{ code.href | jsonify }},
+            {%- if live %}
+            "url": {{ live.href | jsonify }},
+            {%- elsif r.homepage and r.homepage != "" %}{% unless r.homepage contains "github.com/" %}
+            "url": {{ r.homepage | jsonify }},
+            {%- endunless %}{% endif %}
+            {%- if r.language and r.language != "" %}
+            "programmingLanguage": {{ r.language | jsonify }},
+            {%- endif %}
+            {%- if r.pushed_at %}
+            "dateModified": {{ r.pushed_at | jsonify }},
+            {%- endif %}
+            "author": { "@id": "{{ '/' | absolute_url }}#person" }
+          }
+        }
+        {%- endfor %}
+      ]
+    }
+    </script>
   </main>

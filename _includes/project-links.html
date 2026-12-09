@@ -1,0 +1,31 @@
+{%- comment -%}
+  A project's buttons. Pass links= from _data/projects.yml.
+  If none of them is a live link, a "Live" button is added from the repo's Website field on GitHub,
+  unless that Website just points back to github.com.
+{%- endcomment -%}
+{%- assign auto_live = "" -%}
+{%- assign has_live = include.links | where: "live", true | size -%}
+{%- if has_live == 0 -%}
+  {%- for l in include.links -%}
+    {%- if l.href contains "https://github.com/" -%}
+      {%- assign parts = l.href | remove: "https://github.com/" | split: "/" -%}
+      {%- assign key = parts[0] | append: "/" | append: parts[1] | downcase -%}
+      {%- assign home = site.data.github.repos[key].homepage -%}
+      {%- if home and home != "" -%}
+        {%- unless home contains "github.com/" -%}{%- assign auto_live = home -%}{%- break -%}{%- endunless -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+<div class="links">
+  {%- if auto_live != "" %}
+  <a href="{{ auto_live }}" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Live <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  {%- endif -%}
+  {%- for l in include.links -%}
+    {%- if l.live %}
+  <a href="{{ l.href }}" target="_blank" rel="noopener" class="btn btn-solid btn-sm">{{ l.label }} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    {%- else %}
+  <a href="{{ l.href }}" target="_blank" rel="noopener" class="btn btn-line btn-sm"><i class="fa-brands fa-github"></i> {{ l.label }}</a>
+    {%- endif -%}
+  {%- endfor %}
+</div>

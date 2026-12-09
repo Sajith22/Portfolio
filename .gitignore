@@ -4,3 +4,5 @@ _site/
 .sass-cache/
 vendor/
 Gemfile.lock
+# Fetched from GitHub on every build (.github/scripts/fetch-github.mjs)
+_data/github.json
